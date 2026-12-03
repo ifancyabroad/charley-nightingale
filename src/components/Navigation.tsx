@@ -7,7 +7,7 @@ import { josefin } from "@/app/fonts";
 import { useState } from "react";
 
 export function DesktopNavigation() {
-	const pathname = usePathname();
+	const pathname = usePathname().replace(/\/$/, "") || "/";
 
 	return (
 		<div className={`${josefin.className} font-light hidden md:flex justify-center items-center gap-16`}>
@@ -25,7 +25,7 @@ export function DesktopNavigation() {
 }
 
 export function MobileNavigation() {
-	const pathname = usePathname();
+	const pathname = usePathname().replace(/\/$/, "") || "/";
 	const [open, setOpen] = useState(false);
 
 	const toggleMenu = () => {
